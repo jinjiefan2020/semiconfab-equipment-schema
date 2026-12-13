@@ -1,6 +1,8 @@
 # SemiconFab Equipment Schema v1.0
 
-Project specification by SemiconFab.org. Internal review draft adapted from the data-standard page: illustrative values removed; resource links updated. Proposed CC BY 4.0 for project text and diagram only. External standards are not licensed here.
+Copyright 2026 SemiconFab.org. This specification and its diagram are licensed under [CC BY 4.0](../LICENSES/CC-BY-4.0.txt). Adapted from the [data standard](https://semiconfab.org/data-standard) with illustrative values removed and references updated. External standards are not licensed here.
+
+The schema file retains the original “v1.0 (Draft)” wording in its description to preserve its checksum. That wording identifies the source document, not the validator version or the licensing terms.
 
 ## 1. Overview / 概述
 
@@ -45,13 +47,13 @@ The schema organizes equipment attributes into seven modular, decoupled layers, 
 
 ## 4. Conformance Levels / 合规等级 (L1 / L2 / L3)
 
-To lower the barrier to entry while maintaining rigorous standards for advanced industrial engineering, records are certified across three conformance levels matching SPEC.md §7:
+The [JSON Schema](../schema/schema.json) defines three levels of required fields. Validation checks structure, not the accuracy of a record or the existence of a product.
 
-为降低数据提交门槛，同时保障工业工程严谨性，规范设立了三个向后兼容的合规分级（严格对标 SPEC.md §7）：
+规范按必填字段分为三级。校验只检查记录结构，不证明数据真实或产品存在。
 
 - **Level 1 — Minimum Listing (`L1` 最低上架级)**:
-  - **Required Layers**: `meta` + `identity` + `physical`.
-  - **Intent & Target Audience**: Verifies that the tool physically exists, has an established vendor model designation, and can fit into cleanroom floorplan envelopes. Intended for rapid tool indexing and equipment discovery.
+  - **Required fields**: The top-level fields `schema_version`, `record_id`, `conformance_level`, `record_status`, `submitted_by`, `submitted_at` and `updated_at`, plus `identity` and `physical`.
+  - **Intent & Target Audience**: Supplies equipment identification and dimensions for indexing and preliminary layout checks.
   - **Catalog status**: The equipment catalog reports live L1 and draft counts. L1 records satisfy the minimum listing criteria. Each field carries its own provenance, and inferred dimensions may meet the required-field criteria.
   - **目录状态**：设备库实时汇总 L1 和草稿数量。L1 表示达到最低收录要求，各字段分别标示来源，推断尺寸也可以满足必填要求。
 - **Level 2 — Fab Planning (`L2` 厂务规划级)**:
@@ -67,9 +69,9 @@ To lower the barrier to entry while maintaining rigorous standards for advanced 
 
 ## 5. Provenance Tiers / 字段级出处分级
 
-Trust in the SemiconFab catalog is established at the field level rather than the record level. Every quantitative and qualitative value is wrapped in a `FieldValue` object carrying an explicit provenance tier from §5:
+For fields that use a `FieldValue` wrapper, `provenance.tier` records the basis of the value. This is a field-level label, not a certification of the entire record:
 
-SemiconFab 目录的信任建立在字段级而非整条记录级。每个数值或枚举值均被封装在 `FieldValue` 对象中，携带规范定义的五个出处等级之一（严格对标 §5）：
+采用 `FieldValue` 结构的字段通过 `provenance.tier` 标明取值依据。该标记针对单个字段，不是整条记录的认证。
 
 - **`vendor_confirmed` (厂商公开确认)**:
   - **Definition**: Data explicitly published in the equipment manufacturer's public datasheet, official technical manual, or attested by an authorized vendor representative.
