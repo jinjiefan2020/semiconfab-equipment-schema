@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the SemiconFab.org project and specify the equipment schema version."
+title: "SemiconFab Equipment Schema Validator"
+authors:
+  - name: "SemiconFab.org"
+version: "1.0.0"
+type: software
+url: "https://semiconfab.org/data-standard"
+license:
+  - MIT
+  - Apache-2.0

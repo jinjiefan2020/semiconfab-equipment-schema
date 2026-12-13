@@ -1,0 +1,6 @@
+include LICENSE LICENSES/Apache-2.0.txt LICENSING.md THIRD-PARTY-NOTICES.md
+include README.md build_backend.py schema/schema.json schema/README.md
+include examples/golden-*.json
+include tests/test_validator.py tests/test_schema_integrity.py
+prune docs
+exclude LICENSES/CC-BY-4.0.txt

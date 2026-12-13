@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "submitted_by": "Synthetic test fixture",
+  "record_status": "draft",
+  "conformance_level": "L3",
+  "record_id": "285f1440-6d95-4dd8-972d-61d61e00cf01",
+  "submitted_at": "2026-12-13",
+  "updated_at": "2026-12-13",
+  "identity": {
+    "vendor": {
+      "value": "Example Fixtures",
+      "provenance": {
+        "tier": "synthetic"
+      }
+    },
+    "model": {
+      "value": "Sample 1",
+      "provenance": {
+        "tier": "synthetic"
+      }
+    },
+    "category": {
+      "value": "dry_etch",
+      "provenance": {
+        "tier": "synthetic"
+      }
+    },
+    "wafer_sizes_mm": {
+      "value": [
+        300
+      ],
+      "provenance": {
+        "tier": "synthetic"
+      }
+    }
+  },
+  "physical": {
+    "width_mm": {
+      "value": 1000,
+      "provenance": {
+        "tier": "synthetic"
+      },
+      "unit": "mm"
+    },
+    "depth_mm": {
+      "value": 1001,
+      "provenance": {
+        "tier": "synthetic"
+      },
+      "unit": "mm"
+    },
+    "height_mm": {
+      "value": 1002,
+      "provenance": {
+        "tier": "synthetic"
+      },
+      "unit": "mm"
+    }
+  },
+  "facilities": {
+    "power_kva": {
+      "value": 1,
+      "provenance": {
+        "tier": "synthetic"
+      },
+      "unit": "kVA"
+    }
+  },
+  "process_capability": {
+    "throughput_wph": {
+      "value": 10,
+      "provenance": {
+        "tier": "synthetic"
+      },
+      "unit": "wph"
+    }
+  },
+  "reliability": {
+    "mtbf_h": {
+      "value": 100,
+      "provenance": {
+        "tier": "synthetic"
+      },
+      "unit": "h"
+    }
+  },
+  "commercial": {
+    "datasheet_url": "https://example.org/equipment/etch"
+  },
+  "notes": "Synthetic format fixture only. Not a commercial product or measured result."
+}
