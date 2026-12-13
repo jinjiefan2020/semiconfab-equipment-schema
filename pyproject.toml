@@ -1,7 +1,9 @@
 [build-system]
 requires = ["setuptools>=77.0.3"]
-build-backend = "build_backend"
-backend-path = ["."]
+# Keep generated project .egg-info out of the hook import path. Otherwise
+# some pip frontends resolve the project version when looking up setuptools.
+build-backend = "backend"
+backend-path = ["_build"]
 
 [project]
 name = "schemavalidator"

@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
-"""Inspect the artifacts, not the installed project directory."""
+"""Check built archives and installations in their isolated environments."""
+from base64 import urlsafe_b64encode
+from importlib.metadata import distribution
 from email.parser import BytesParser
 from hashlib import sha256
 import json
@@ -11,6 +13,26 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 EXPRESSION = "MIT AND Apache-2.0"
 LICENSES = ("LICENSE", "LICENSES/Apache-2.0.txt")
+
+
+def verify_installed():
+    """Check the installed RECORD and bytes, including pip's rebuild of the sdist."""
+    dist = distribution("schemavalidator")
+    assert dist.metadata.get_all("License-Expression") == [EXPRESSION]
+    assert sorted(dist.metadata.get_all("License-File")) == sorted(LICENSES)
+    files = list(dist.files or ())
+    metadata, = [f for f in files if str(f).endswith(".dist-info/METADATA")]
+    assert Path(sys.prefix).resolve() in dist.locate_file(metadata).resolve().parents
+    hashes = {}
+    for path in LICENSES:
+        expected = metadata.parent / "licenses" / path
+        record, = [f for f in files if f == expected]
+        text = dist.locate_file(record).read_bytes()
+        assert text == (ROOT / path).read_bytes()
+        assert record.hash.mode == "sha256" and record.size == len(text)
+        assert record.hash.value == urlsafe_b64encode(sha256(text).digest()).decode().rstrip("=")
+        hashes[path] = sha256(text).hexdigest()
+    return {"version": dist.version, "expression": EXPRESSION, "installed_license_sha256": hashes}
 
 
 def verify(artifact):
@@ -64,6 +86,9 @@ def verify(artifact):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O; verification requires assertions")
+    if sys.argv[1:] == ["--installed"]:
+        print(json.dumps(verify_installed(), indent=2))
+        sys.exit(0)
     directory = Path(sys.argv[1])
     wheel, = directory.glob("*.whl")
     sdist, = directory.glob("*.tar.gz")

@@ -25,7 +25,8 @@ jobs:
           for f in "$PWD"/dist/*.whl "$PWD"/dist/*.tar.gz; do
             d="$(mktemp -d)"
             python -m venv "$d/venv"
-            "$d/venv/bin/python" -m pip install "$f"
+            "$d/venv/bin/python" -m pip install --no-cache-dir "$f"
+            ( cd "$d" && "$d/venv/bin/python" -I "$GITHUB_WORKSPACE/verify_distributions.py" --installed )
             ( cd "$d" && "$d/venv/bin/semiconfab-validate" validate-dir "$GITHUB_WORKSPACE/examples" )
             echo '{}' > "$d/bad.json"
             result=0
