@@ -1,5 +1,7 @@
 # SemiconFab Equipment Schema v1.0 · Validator 1.0.1
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25171178.svg)](https://doi.org/10.5281/zenodo.25171178)
+
 Validate a single equipment record or a directory of JSON files. The CLI reports missing fields and invalid values in English or Chinese.
 
 Validator code: **MIT**. Equipment JSON Schema: **Apache-2.0**. Both the wheel and source distribution declare `MIT AND Apache-2.0`. The [specification and diagram](https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/main/docs/SPEC.md) are available separately under CC BY 4.0. See the [license map](LICENSING.md) for details.
