@@ -3,7 +3,8 @@ message: "Please cite SemiconFab.org and include both the validator and equipmen
 title: "SemiconFab Equipment Schema Validator"
 authors:
   - name: "SemiconFab.org"
-version: "1.0.0"
+version: "1.0.1"
+date-released: 2026-12-14
 type: software
 repository-code: "https://github.com/jinjiefan2020/semiconfab-equipment-schema"
 url: "https://semiconfab.org/data-standard"

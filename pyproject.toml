@@ -7,7 +7,7 @@ backend-path = ["_build"]
 
 [project]
 name = "schemavalidator"
-version = "1.0.0"
+version = "1.0.1"
 description = "SemiconFab Equipment Schema v1.0 validator and bilingual CLI"
 readme = "README.md"
 authors = [{name = "SemiconFab.org"}]

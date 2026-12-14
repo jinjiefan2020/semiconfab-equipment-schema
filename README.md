@@ -1,4 +1,4 @@
-# SemiconFab Equipment Schema v1.0 · Validator 1.0.0
+# SemiconFab Equipment Schema v1.0 · Validator 1.0.1
 
 Validate a single equipment record or a directory of JSON files. The CLI reports missing fields and invalid values in English or Chinese.
 
@@ -22,7 +22,7 @@ Both example records are synthetic, not manufacturer claims or measured values. 
 
 | Validator | Equipment Schema | JSON Schema dialect |
 |---|---|---|
-| 1.0.0 | 1.0 | Draft 2020-12 |
+| 1.0.1 | 1.0 | Draft 2020-12 |
 
 The schema version is independent of the validator version. Only edit [schema/schema.json](schema/schema.json); do not hand-edit the generated package copy. Changes to the schema source must be reviewed, synchronized, and tested before packaging.
 

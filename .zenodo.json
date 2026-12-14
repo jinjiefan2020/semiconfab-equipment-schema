@@ -1,0 +1,12 @@
+{
+  "title": "SemiconFab Equipment Schema Validator",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "SemiconFab.org"
+    }
+  ],
+  "version": "1.0.1",
+  "license": "other-open",
+  "description": "<p>Validator 1.0.1 checks equipment records against SemiconFab Equipment Schema 1.0 and reports errors in English or Chinese. This release updates documentation and citation metadata for archiving. Validation behavior and the schema are unchanged.</p><p>Zenodo’s Other (Open) category describes a collection with different file licenses. It does not grant a single license for the archive.</p><ul><li>MIT: validator code (schemavalidator/*.py), build tools, configuration, tests, CI, project README and administrative text, and synthetic examples (examples/golden-*.json).</li><li>Apache-2.0: schema/schema.json, its packaged copy schemavalidator/schema.json, and schema/README.md.</li><li>CC BY 4.0: only the project specification text (docs/SPEC.md) and diagram (docs/diagrams/layers.svg). Neither is included in the Python distributions.</li></ul><p>The wheel and source distribution declare MIT AND Apache-2.0, not a choice between licenses. Third-party materials retain their own terms. No rights to OEM or commercial equipment data, trademarks or platform material are granted. See the <a href=\"https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/v1.0.1/LICENSING.md\">license map for version 1.0.1</a>.</p>"
+}
